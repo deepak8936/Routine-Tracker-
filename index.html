@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Routine Tracker Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <h1>Routine Tracker Pro</h1>
+      <p class="sub">Build daily habits, track your progress, never miss twice.</p>
+    </header>
+
+    <section class="card date-nav">
+      <button id="prevDay" class="icon-btn" type="button" aria-label="Previous day">&larr;</button>
+      <div class="date-label">
+        <strong id="dateTitle"></strong>
+        <span id="dateSub"></span>
+      </div>
+      <button id="nextDay" class="icon-btn" type="button" aria-label="Next day">&rarr;</button>
+      <button id="todayBtn" class="ghost-btn" type="button">Today</button>
+    </section>
+
+    <section class="card">
+      <div class="progress-head">
+        <h2>Progress</h2>
+        <span id="progressText">0 / 0 done</span>
+      </div>
+      <div class="bar"><div id="progressFill" class="bar-fill"></div></div>
+      <div class="stats">
+        <div class="stat"><span id="statStreak">0</span><small>Current streak</small></div>
+        <div class="stat"><span id="statBest">0</span><small>Best streak</small></div>
+        <div class="stat"><span id="statWeek">0%</span><small>7-day average</small></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Routines</h2>
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <input id="taskName" type="text" maxlength="60" placeholder="Add a routine (e.g. Morning workout)" required>
+        <select id="taskCategory" aria-label="Category">
+          <option>Health</option>
+          <option>Study</option>
+          <option>Work</option>
+          <option>Personal</option>
+          <option>Other</option>
+        </select>
+        <button type="submit" class="primary-btn">Add</button>
+      </form>
+      <p class="hint">New routines start from today and repeat every day.</p>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyMsg" class="empty" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Weekly Progress</h2>
+      <div id="weekChart" class="week-chart"></div>
+    </section>
+
+    <section class="card">
+      <h2>Missed Tasks (last 7 days)</h2>
+      <ul id="missedList" class="missed-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Badges</h2>
+      <div id="badges" class="badges"></div>
+    </section>
+
+    <section class="card">
+      <h2>History (last 30 days)</h2>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    <footer class="foot">
+      <button id="exportBtn" class="ghost-btn" type="button">Export data</button>
+      <button id="resetBtn" class="danger-btn" type="button">Reset all data</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
